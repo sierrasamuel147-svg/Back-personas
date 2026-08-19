@@ -1,5 +1,8 @@
 const swaggerJsdoc = require("swagger-jsdoc");
 
+const serverUrl =
+    process.env.RENDER_EXTERNAL_URL || "http://127.0.0.1:3000";
+
 const options = {
     definition: {
         openapi: "3.0.0",
@@ -12,8 +15,10 @@ const options = {
 
         servers: [
             {
-                url: "http://127.0.0.1:3000",
-                description: "Servidor local"
+                url: serverUrl,
+                description: process.env.RENDER_EXTERNAL_URL
+                    ? "Servidor en Render"
+                    : "Servidor local"
             }
         ]
     },
